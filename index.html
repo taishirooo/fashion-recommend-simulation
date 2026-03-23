@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FASHION STORE — 推薦システム可視化</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="ec-root">
+    <header class="ec-header">
+      <div class="ec-title">FASHION STORE — 推薦システム可視化</div>
+      <div class="ec-user" id="user-badge">ユーザー: u_0042 (女性 / 20代 / 東京)</div>
+    </header>
+
+    <main class="ec-layout">
+      <!-- 左カラム -->
+      <div class="col-left">
+        <section class="panel">
+          <p class="panel-title">商品一覧 — クリックして「閲覧」イベントを発火</p>
+          <div class="item-grid" id="item-grid"></div>
+          <div class="action-row">
+            <button id="btn-change-user">ユーザー切替</button>
+            <button id="btn-reset">リセット</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="panel-title">パイプラインステージ</p>
+          <div class="stage-bar" id="stage-bar"></div>
+          <div class="metrics-row">
+            <div class="metric">
+              <div class="metric-val" id="m-lat">—</div>
+              <div class="metric-label">レイテンシ</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" id="m-cache">—</div>
+              <div class="metric-label">キャッシュ</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val" id="m-hist">0</div>
+              <div class="metric-label">閲覧数</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右カラム -->
+      <div class="col-right">
+        <section class="panel">
+          <p class="panel-title">バックエンドログ</p>
+          <div class="log-area" id="log-area">
+            <div class="empty-state">商品をクリックするとパイプラインが動きます</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <p class="panel-title">推薦結果</p>
+          <div class="rec-list" id="rec-list">
+            <div class="empty-state">まだ推薦がありません</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
